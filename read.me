@@ -1,0 +1,123 @@
+# NYC Taxi Analytics
+
+End-to-end analytics project built on the NYC TLC Yellow Taxi Trip Records (2022–2024). The project covers the full pipeline — from raw Parquet ingestion through dimensional modeling to a production-quality Power BI report.
+
+![Power BI Dashboard](assets/dashboard_preview.png)
+
+---
+
+## Overview
+
+**108 million trips · 36 Parquet files · 3 years of data**
+
+The goal was to extract operational intelligence from the NYC TLC open dataset with no predefined business questions — defining the problem statement, building the pipeline, and delivering insights independently.
+
+---
+
+## Tech Stack
+
+| Layer | Tool |
+|---|---|
+| Pre-processing | Python · DuckDB |
+| Transformation | Power Query M |
+| Enrichment | NOAA Central Park weather data |
+| Modeling | Star schema · DAX |
+| Visualization | Power BI Desktop |
+| Measure authoring | Tabular Editor 2 |
+
+---
+
+## Pipeline Architecture
+
+Two versions were built and preserved to document the engine-selection trade-off.
+
+### V1 — Power Query M (archived)
+
+```
+TLC Parquet files (36)
+        ↓
+Power Query M
+· 22 transformation steps
+· single-threaded · row-by-row
+        ↓
+fct_trips (loaded into Power BI)
+
+⏱ ~18 min refresh
+```
+
+### V2 — DuckDB + thin Power Query (active)
+
+```
+TLC Parquet files (36)
+        ↓
+build_fct_trips.py  (DuckDB)
+· 22 transformations in SQL
+· vectorized · parallel · columnar
+        ↓
+fct_trips.parquet  (1 clean file · ZSTD compressed)
+        ↓
+Power Query M  (3 lines — read only)
+        ↓
+fct_trips (loaded into Power BI)
+
+⏱ 45s build + ~2 min refresh
+```
+
+Same 108M rows · same business rules · same output schema.
+The transformations didn't disappear — they moved to the right engine.
+
+---
+
+## External Enrichment
+
+NOAA Central Park daily weather data (2022–2024) was joined on `date_key` via `dim_time` to enable weather-demand correlation analysis. Columns used: `TMAX`, `TMIN`, `TAVG`, `PRCP`, `AWND`.
+
+The relationship is modeled as:
+- `dim_weather[DATE]` → `dim_time[Date]` (active)
+- `fct_trips[date_key]` → `dim_weather[DATE]` (inactive · activated via `USERELATIONSHIP` in weather measures)
+
+---
+
+## Data Model
+
+Star schema with `fct_trips` at the center and six dimension tables.
+
+```
+                  dim_time
+                     │
+dim_vendor ── fct_trips ── dim_zone (PULocationID · active)
+               108M rows        │
+               22 columns  dim_zone (DOLocationID · inactive)
+                     │
+        ┌────────────┼────────────┐
+   dim_payment  dim_weather  dim_ratecode
+```
+
+| Table | Description |
+|---|---|
+| `fct_trips` | 108M rows · grain: one row per trip |
+| `dim_time` | Date hierarchy · weekday · is_weekend · holidays |
+| `dim_zone` | 265 NYC taxi zones · borough · service zone |
+| `dim_payment` | 6 payment types |
+| `dim_vendor` | Creative Mobile Tech. · VeriFone Inc. |
+| `dim_weather` | Daily NOAA · temp categories · rainy flag |
+| `dim_ratecode` | Standard · JFK flat · Newark · Negotiated · Group |
+
+**Role-playing relationships:**
+- `PULocationID` → `dim_zone` (active — pickup analysis)
+- `DOLocationID` → `dim_zone` (inactive — activated via `USERELATIONSHIP` in dropoff measures)
+
+---
+
+## Power BI Features
+
+Six advanced Power BI features implemented across the report:
+
+| Feature | Implementation |
+|---|---|
+| Time Intelligence | YTD · MTD · QTD · MoM % · YoY % · Rolling 30D |
+| Field Parameters | One slicer · six metrics (Revenue · Trips · Avg Fare · Duration · Tip Rate · Rev/Mile) |
+| Calculation Groups | 8 items: Actual · YTD · QTD · MTD · Prev Month · Prev Year · MoM % · YoY % |
+| Conditional Formatting | MoM% color rules · CF helper measures (CF Revenue vs Avg · CF Tip Rate Color · CF Trips vs Target) |
+| Security Roles (RLS) | 5 borough-level roles via `dim_zone[Borough]` |
+| UDFs (DAX) | `fn_Tip Rate %` · `fn_Revenue per Mile` · `fn_Avg Speed mph` · `fn_Revenue per Minute` — all consumed

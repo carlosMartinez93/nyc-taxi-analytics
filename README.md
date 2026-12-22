@@ -2,8 +2,6 @@
 
 Analysis of 114 million NYC yellow taxi trips (2022–2024) combined with NOAA daily weather, built with Python, DuckDB and Power BI. It answers one operational question: **where, when and through which channel does a cab earn the most?**
 
-![Executive Overview page of the Power BI report](assets/01_executive_overview.png)
-
 **Key takeaways**
 
 - Growth in 2024 came from app-booked, upfront-price trips. They grew from 1.0M to 3.7M, while metered trips stayed flat (+0.1%).
@@ -63,15 +61,11 @@ Revenue per mile alone would send cabs away from the airports. Airport trips are
 
 Flow is also one-sided. JFK has 4.5 pickups for every drop-off and LaGuardia has 2.7, so many cabs must arrive without a passenger recorded in this data.
 
-![Geography page of the Power BI report](assets/03_geography.png)
-
 ### 3. Demand peaks at 5–7 PM midweek and after midnight on weekends
 
 - The busiest slot is Thursday 6–7 PM, with about 8,800 trips per day. Wednesday and Tuesday at the same hour come next.
 - Between midnight and 1 AM, weekend days have 2.8 times the trips of weekdays (5,774 vs 2,041 per day).
 - October is the best month at $3.46M per day, 29% above August and 38% above January.
-
-![Time Trends page of the Power BI report](assets/02_time_trends.png)
 
 ### 4. Rain is not a demand signal; snow might be
 
@@ -80,8 +74,6 @@ Each day was compared with the average for the same year, month and weekday. Rai
 ### 5. The 2023 revenue jump was price, not volume
 
 Revenue rose 28% in 2023 while trips fell 3.9%. The average fare went from $14.87 to $19.84 after TLC's [December 2022 fare increase](https://www.nyc.gov/assets/tlc/downloads/pdf/industry-notices/industry_notice_22_02_english.pdf). In 2024 it was the reverse: the average fare stayed at $19.84 and revenue grew 6.2% on volume.
-
-![Trip Economics page of the Power BI report](assets/04_trip_economics.png)
 
 ## Recommendations
 
@@ -109,7 +101,9 @@ The first version did the cleaning in Power Query and took about 18 minutes to r
 
 **Model.** `fct_trips` at one row per trip, with `dim_time`, `dim_zone`, `dim_payment`, `dim_vendor`, `dim_ratecode` and `dim_weather`. Pickup zone is the active relationship; drop-off zone uses `USERELATIONSHIP`. Average temperature is computed as (TMAX + TMIN) / 2, because the station's `TAVG` field is empty.
 
-**Power BI features.** Time intelligence, field parameters, calculation groups, conditional formatting, row-level security by borough and DAX user-defined functions. The model and measures are readable as text in [`powerbi/`](powerbi/). The `.pbix` is 2.3 GB, above GitHub's limits, so the repository has the project files and a [PDF export](docs/nyc-taxi-report.pdf).
+**Power BI features.** Time intelligence, field parameters, calculation groups, conditional formatting, row-level security by borough and DAX user-defined functions. The theme and the original Power Query are in [`powerbi/`](powerbi/). The `.pbix` is 2.3 GB, above GitHub's limits, so it is not in the repository.
+
+**Status.** The report is being refreshed on the 114M-trip table. Screenshots, a PDF export and the model as text files will be added after that. The findings above come from the SQL queries, not from the report.
 
 ## Reproduce
 

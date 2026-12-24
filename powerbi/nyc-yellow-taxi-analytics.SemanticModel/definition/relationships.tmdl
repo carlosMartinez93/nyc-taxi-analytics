@@ -1,0 +1,44 @@
+relationship 491d6450-9550-43cc-a67a-2ddb3ba2c37b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_trips.tpep_dropoff_datetime
+	toColumn: LocalDateTable_b8da583c-3402-40e1-a33e-1a4b85964b7d.Date
+
+relationship 294323cc-4361-1f55-041d-4532fc6306ba
+	fromColumn: fct_trips.VendorID
+	toColumn: dim_vendor.vendor_key
+
+relationship 8c1db5e5-9180-15df-8090-2515a6293512
+	fromColumn: fct_trips.PULocationID
+	toColumn: dim_zone.LocationID
+
+relationship f638fd47-0b35-0e4b-433a-6aa0bfc82b15
+	isActive: false
+	fromColumn: fct_trips.DOLocationID
+	toColumn: dim_zone.LocationID
+
+relationship 171e8c0a-5ff6-7627-7d4e-3271f6c2da1c
+	fromColumn: fct_trips.date_key
+	toColumn: dim_time.Date
+
+relationship 232455c6-542c-4f61-a56e-1c6db580e49b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_trips.tpep_pickup_datetime
+	toColumn: LocalDateTable_985d2317-42c6-4290-868c-5b8cfea0da93.Date
+
+relationship 9af20bbe-8ba7-8417-1b42-3e4821904d0f
+	isActive: false
+	fromColumn: fct_trips.date_key
+	toColumn: dim_weather.DATE
+
+relationship 04d62da4-eb80-04e1-97e1-12032f65278f
+	fromColumn: dim_weather.DATE
+	toColumn: dim_time.Date
+
+relationship 678c9e59-8921-0bdb-034e-295919bcfbf9
+	fromColumn: fct_trips.payment_type
+	toColumn: dim_payment.payment_key
+
+relationship 14d4101f-7e6b-2b52-7ee6-cf2dc5ee5863
+	fromColumn: fct_trips.RatecodeID
+	toColumn: dim_ratecode.RatecodeID
+

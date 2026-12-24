@@ -1,0 +1,121 @@
+table dim_weather
+	lineageTag: b9ee6031-a694-4e8c-9916-ff1cb92e5301
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4411acb3-a463-471c-90c0-bed85435bf65
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AWND
+		dataType: double
+		lineageTag: 77a20468-d780-454e-8fe3-0dbc1d1b9ac3
+		summarizeBy: sum
+		sourceColumn: AWND
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRCP
+		dataType: double
+		lineageTag: 1cc3278e-7d4d-4141-ac11-dda810925850
+		summarizeBy: sum
+		sourceColumn: PRCP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TAVG
+		dataType: double
+		lineageTag: b96abcb5-a3a1-4781-b24a-d1a812e9b017
+		summarizeBy: sum
+		sourceColumn: TAVG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TMAX
+		dataType: double
+		formatString: 0
+		lineageTag: 46dc0d8b-a888-40a8-b82a-481bf593b21c
+		summarizeBy: sum
+		sourceColumn: TMAX
+
+		annotation SummarizationSetBy = Automatic
+
+	column TMIN
+		dataType: double
+		formatString: 0
+		lineageTag: 9fc095e4-cd91-48a4-a7af-f445c9229d15
+		summarizeBy: sum
+		sourceColumn: TMIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column temp_category
+		dataType: string
+		lineageTag: 1e092353-256c-4c04-bd04-2325583b5f9c
+		summarizeBy: none
+		sourceColumn: temp_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_type
+		dataType: string
+		lineageTag: adfc3429-42f8-466d-86ce-8b491ed396dc
+		summarizeBy: none
+		sourceColumn: weather_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_weather = m
+		mode: import
+		source =
+				let
+				    // Step 1 — Load the weather CSV file
+				    Source = Csv.Document(File.Contents("C:\dev\nyc-taxi-analytics\data\weather\nyc_weather_2022_2024.csv"),[Delimiter=",", Columns=10, QuoteStyle=QuoteStyle.None]),
+				
+				    // Step 2 — Promote first row as headers
+				    PromoteHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				
+				    // Step 3 — Set correct data types for relevant columns only
+				    SetTypes = Table.TransformColumnTypes(PromoteHeaders, {
+				        {"DATE", type date},
+				        {"PRCP", type number},
+				        {"TMAX", type number},
+				        {"TMIN", type number},
+				        {"AWND", type number}
+				    }, "en-US"),
+				
+				    // Step 4 — Remove unnecessary columns (station ID, name, snow depth, empty TAVG)
+				    KeepColumns = Table.SelectColumns(SetTypes, {"DATE", "PRCP", "TMAX", "TMIN", "AWND"}),
+				
+				    // Step 5 — Calculate average temperature from TMAX and TMIN (TAVG is empty for this station)
+				    AddTavg = Table.AddColumn(KeepColumns, "TAVG", each ([TMAX] + [TMIN]) / 2, type number),
+				
+				    // Step 6 — Flag rainy days (precipitation above 0.1 inches)
+				    AddRainyDay = Table.AddColumn(AddTavg, "weather_type", each if [PRCP] > 0.1 then "Rainy Day" else "Dry Day", type text),
+				
+				    // Step 7 — Classify temperature into human-readable categories
+				    AddTempCategory = Table.AddColumn(AddRainyDay, "temp_category", each
+				        if [TAVG] < 32 then "Freezing"
+				        else if [TAVG] < 50 then "Cold"
+				        else if [TAVG] < 68 then "Mild"
+				        else if [TAVG] < 86 then "Warm"
+				        else "Hot", type text)
+				
+				in
+				    AddTempCategory
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

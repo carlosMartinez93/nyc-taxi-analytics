@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "526a5b9529604d36cd43",
+  "position": {
+    "x": 54.532019704433495,
+    "y": 22.610837438423644,
+    "z": 6000,
+    "height": 31.921182266009851,
+    "width": 171.57635467980296,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "TLC Trip Records · 2022–2024",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI, Segoe UI Web, system-ui, -apple-system, sans-serif",
+                      "fontSize": "11px",
+                      "color": "#8a8ea4"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

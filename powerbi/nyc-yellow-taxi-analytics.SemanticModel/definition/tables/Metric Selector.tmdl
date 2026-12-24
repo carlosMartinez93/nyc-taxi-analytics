@@ -1,0 +1,52 @@
+table 'Metric Selector'
+	lineageTag: 8ccf215e-6767-40d2-901f-9506818e6748
+
+	column 'Metric Selector'
+		lineageTag: fe9662d4-1d56-4c9a-8438-802780c63df8
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Metric Selector Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Metric Selector Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Selector Fields'
+		isHidden
+		lineageTag: 68560686-6391-4aec-8a91-e2421af96a22
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Metric Selector Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Selector Order'
+		isHidden
+		formatString: 0
+		lineageTag: d0ef60e3-2cfa-41f0-9d45-30743b3dba3f
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Metric Selector' = calculated
+		mode: import
+		source =
+				{
+				    ("Total Revenue", NAMEOF('_Measures'[Total Revenue]), 0),
+				    ("Total Trips", NAMEOF('_Measures'[Total Trips]), 1),
+				    ("Avg Fare", NAMEOF('_Measures'[Avg Fare]), 2),
+				    ("Avg Trip Duration", NAMEOF('_Measures'[Avg Trip Duration]), 3),
+				    ("Tip Rate %", NAMEOF('_Measures'[Tip Rate %]), 4),
+				    ("Revenue per Mile", NAMEOF('_Measures'[Revenue per Mile]), 5)
+				}
+
+	annotation PBI_Id = 6c1189e2d7c240b192f762be22771ff5
+

@@ -1,0 +1,472 @@
+table _Measures
+	lineageTag: 8cf9ffed-8254-4b8d-bd69-65258bf96840
+
+	measure 'Total Trips' = COUNTROWS ( fct_trips )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 30ad381c-7304-410c-923b-cbc5096e4778
+
+	measure 'Total Revenue' = SUM(fct_trips[total_amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Base Measures
+		lineageTag: 1c52f11c-8618-4994-8a11-6f01f679034c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Avg Fare' = AVERAGE(fct_trips[fare_amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Base Measures
+		lineageTag: 02ceb3b3-6536-4499-b0db-c4fda6fb90fc
+
+	measure 'Avg Tip' = AVERAGE(fct_trips[tip_amount])
+		displayFolder: Base Measures
+		lineageTag: db64c63a-62f2-4e7a-a1f4-25069628cb73
+
+	measure 'Avg Trip Distance' = AVERAGE(fct_trips[trip_distance])
+		displayFolder: Base Measures
+		lineageTag: d2f50939-7d3d-4d73-89c2-5a9ae53d1e06
+
+	measure 'Avg Trip Duration' = AVERAGE(fct_trips[trip_duration_minutes])
+		displayFolder: Base Measures
+		lineageTag: b3db117c-649c-47ed-9ff7-c3cbb3e26dce
+
+	measure 'Total Tips' = SUM(fct_trips[tip_amount])
+		displayFolder: Base Measures
+		lineageTag: 929f9c8a-31a4-430e-8075-8e00ab9a53bb
+
+	measure 'Tip Rate %' = CALCULATE(DIVIDE([Total Tips], [Total Revenue]), KEEPFILTERS(fct_trips[payment_type] = 1))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Base Measures
+		lineageTag: dd3bc04f-c5cf-482c-9c43-2bc6817043ee
+
+	measure 'Revenue per Mile' = DIVIDE([Total Revenue], SUM(fct_trips[trip_distance]))
+		displayFolder: Base Measures
+		lineageTag: e2c0dd5a-c8e2-49fe-91c9-847eab8bf76a
+
+	measure 'Revenue MoM %' =
+			
+			VAR CurrentMonth_ = [Total Revenue]
+			VAR PrevMonth_ =
+			    CALCULATE ( [Total Revenue], DATEADD ( dim_time[Date], -1, MONTH ) )
+			RETURN
+			    DIVIDE ( CurrentMonth_ - PrevMonth_, PrevMonth_ )
+		displayFolder: Time Intelligence
+		lineageTag: e1133eca-4b9d-4b85-b606-2a6bc7dd6734
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue YoY %' =
+			
+			VAR CurrentYear_ = [Total Revenue]
+			VAR PrevYear_ =
+			    CALCULATE ( [Total Revenue], DATEADD ( dim_time[Date], -1, YEAR ) )
+			RETURN
+			    DIVIDE ( CurrentYear_ - PrevYear_, PrevYear_ )
+		displayFolder: Time Intelligence
+		lineageTag: 291b3f6e-7614-4a13-80b0-a756ed184776
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Trips MoM %' =
+			
+			VAR CurrentMonth_ = [Total Trips]
+			VAR PrevMonth_ =
+			    CALCULATE ( [Total Trips], DATEADD ( dim_time[Date], -1, MONTH ) )
+			RETURN
+			    DIVIDE ( CurrentMonth_ - PrevMonth_, PrevMonth_ )
+		displayFolder: Time Intelligence
+		lineageTag: 77b9eca9-77fa-442e-ab40-2fd9ed0e74df
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rolling 30 Days Revenue' =
+			CALCULATE (
+			    [Total Revenue],
+			    DATESINPERIOD ( dim_time[Date], LASTDATE ( dim_time[Date] ), -30, DAY )
+			)
+		displayFolder: Time Intelligence
+		lineageTag: 8ef15448-b27e-484e-b02c-1287071f7c6a
+
+	measure 'Rolling 30D Revenue' =
+			CALCULATE (
+			    [Total Revenue],
+			    DATESINPERIOD ( dim_time[Date], LASTDATE ( dim_time[Date] ), -30, DAY )
+			)
+		displayFolder: Time Intelligence
+		lineageTag: 01eac0ce-7552-4a33-a6b3-11a617903ba7
+
+	measure 'fn_Tip Rate %' = [Tip Rate %]
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: UDFs
+		lineageTag: 1f92f16c-5be0-4660-87a3-9fcb3778987a
+
+	measure 'fn_Revenue per Mile' = DIVIDE(SUM(fct_trips[total_amount]), SUM(fct_trips[trip_distance]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: UDFs
+		lineageTag: 9fc47b62-2062-44e4-8ad9-daf5dac1df80
+
+	measure 'fn_Avg Speed mph' = DIVIDE(SUM(fct_trips[trip_distance]), DIVIDE(SUM(fct_trips[trip_duration_minutes]), 60))
+		displayFolder: UDFs
+		lineageTag: 742952f9-b398-45fd-9af4-c9cdaafefa74
+
+	measure 'fn_Revenue per Minute' = DIVIDE(SUM(fct_trips[total_amount]), SUM(fct_trips[trip_duration_minutes]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: UDFs
+		lineageTag: f2ef0f6d-d34a-428b-96da-6f4be91a0ec8
+
+	measure 'Trips by Dropoff Zone' =
+			CALCULATE (
+			    [Total Trips],
+			    USERELATIONSHIP ( fct_trips[DOLocationID], dim_zone[LocationID] )
+			)
+		formatString: #,0
+		displayFolder: Zone Analysis
+		lineageTag: fce75a5c-aabf-4ba3-acb9-8b168cfb4f7a
+
+	measure 'Revenue by Dropoff Zone' =
+			CALCULATE (
+			    [Total Revenue],
+			    USERELATIONSHIP ( fct_trips[DOLocationID], dim_zone[LocationID] )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Zone Analysis
+		lineageTag: d2199cb3-744d-4985-9f8c-b10c88a06728
+
+	measure 'Avg Temperature' =
+			
+			AVERAGEX(
+			    VALUES(dim_weather[DATE]),
+			    AVERAGE(dim_weather[TAVG])
+			)
+		displayFolder: Weather
+		lineageTag: 4ada20f4-a6f7-4468-a02c-18650abc2057
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Precipitation' = AVERAGE(dim_weather[PRCP])
+		displayFolder: Weather
+		lineageTag: 638e55be-82f9-4340-9bf9-2d1da919751c
+
+	measure 'Avg Duration min' = AVERAGE ( fct_trips[trip_duration_minutes] )
+		displayFolder: Trip Economics
+		lineageTag: d14084ab-70d8-40aa-a7d5-d77008600ec0
+
+	measure 'Avg Speed mph' =
+			DIVIDE (
+			    SUM ( fct_trips[trip_distance] ),
+			    DIVIDE ( SUM ( fct_trips[trip_duration_minutes] ), 60 )
+			)
+		displayFolder: Trip Economics
+		lineageTag: 22bbf47c-7337-4f31-91bd-13904fd64bb3
+
+	measure 'Revenue per Minute' = DIVIDE ( [Total Revenue], SUM ( fct_trips[trip_duration_minutes] ) )
+		displayFolder: Trip Economics
+		lineageTag: aabe5350-f624-437a-88dd-dde0ce377064
+
+	measure 'Avg Duration YoY %' =
+			
+			VAR _Cur = [Avg Duration min]
+			VAR _Prv =
+			    CALCULATE ( [Avg Duration min], DATEADD ( dim_time[Date], -1, YEAR ) )
+			RETURN
+			    DIVIDE ( _Cur - _Prv, _Prv )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Trip Economics
+		lineageTag: 58c61771-2e21-4b56-9e74-ffc09374349c
+
+	measure 'Rev per Mile YoY %' =
+			VAR _Cur = [Revenue per Mile]
+			VAR _Prv =
+			    CALCULATE ( [Revenue per Mile], DATEADD ( dim_time[Date], -1, YEAR ) )
+			RETURN
+			    DIVIDE ( _Cur - _Prv, _Prv )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Trip Economics
+		lineageTag: ba4c8688-07ee-480e-90b0-0372be914e61
+
+	measure 'Avg Speed YoY %' =
+			VAR _Cur = [Avg Speed mph]
+			VAR _Prv =
+			    CALCULATE ( [Avg Speed mph], DATEADD ( dim_time[Date], -1, YEAR ) )
+			RETURN
+			    DIVIDE ( _Cur - _Prv, _Prv )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Trip Economics
+		lineageTag: 448f6bb8-9fbe-4f63-8d3a-5b369cfdd88a
+
+	measure 'Rev per Min YoY %' =
+			VAR _Cur = [Revenue per Minute]
+			VAR _Prv =
+			    CALCULATE ( [Revenue per Minute], DATEADD ( dim_time[Date], -1, YEAR ) )
+			RETURN
+			    DIVIDE ( _Cur - _Prv, _Prv )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Trip Economics
+		lineageTag: 2f1b6b90-c4de-4c93-a5ef-42d6a5acf2c3
+
+	measure 'Avg Fare per Trip' = AVERAGE(fct_trips[fare_amount])
+		displayFolder: Trip Economics
+		lineageTag: ab8251a0-78b7-440c-bb10-87f42f9407b4
+
+	measure 'Avg Distance per Trip' = AVERAGE(fct_trips[trip_distance])
+		displayFolder: Trip Economics
+		lineageTag: 827fe891-ed0b-4c90-a1ae-2005cebd49fb
+
+	measure 'Avg Duration YoY Label' =
+			
+			VAR _val = [Avg Duration YoY %]
+			RETURN
+			    IF (
+			        _val > 0,
+			        "▲ " & FORMAT ( ABS ( _val ), "0.0%" ),
+			        IF ( _val < 0, "▼ " & FORMAT ( ABS ( _val ), "0.0%" ), "—" )
+			    )
+		displayFolder: Labels
+		lineageTag: b1dadd79-3af9-4f38-bd0c-32cc219ac09f
+
+	measure 'Rev per Mile YoY Label' =
+			VAR _val = [Rev per Mile YoY %]
+			RETURN
+			    IF (
+			        _val > 0,
+			        "▲ " & FORMAT ( ABS ( _val ), "0.0%" ),
+			        IF ( _val < 0, "▼ " & FORMAT ( ABS ( _val ), "0.0%" ), "—" )
+			    )
+		displayFolder: Labels
+		lineageTag: d47b38cc-fcd0-4d88-865d-58d35120c6a2
+
+	measure 'Avg Speed YoY Label' =
+			VAR _val = [Avg Speed YoY %]
+			RETURN
+			    IF (
+			        _val > 0,
+			        "▲ " & FORMAT ( ABS ( _val ), "0.0%" ),
+			        IF ( _val < 0, "▼ " & FORMAT ( ABS ( _val ), "0.0%" ), "—" )
+			    )
+		displayFolder: Labels
+		lineageTag: bd930e74-0621-4384-baac-662cf9732d27
+
+	measure 'Rev per Min YoY Label' =
+			VAR _val = [Rev per Min YoY %]
+			RETURN
+			    IF (
+			        _val > 0,
+			        "▲ " & FORMAT ( ABS ( _val ), "0.0%" ),
+			        IF ( _val < 0, "▼ " & FORMAT ( ABS ( _val ), "0.0%" ), "—" )
+			    )
+		displayFolder: Labels
+		lineageTag: 44a8af7a-7179-4858-b0ef-42680cc1394b
+
+	measure 'Dynamic Chart Title' =
+			
+			VAR _order = SELECTEDVALUE('Metric Selector'[Metric Selector Order])
+			RETURN
+			    SWITCH(
+			        _order,
+			        0, "Revenue by Month & MoM %",
+			        1, "Trips by Month & MoM %",
+			        2, "Avg Fare by Month & MoM %",
+			        3, "Avg Duration by Month & MoM %",
+			        4, "Tip Rate by Month & MoM %",
+			        5, "Revenue per Mile by Month & MoM %",
+			        "Revenue by Month & MoM %"
+			    )
+		displayFolder: Dynamic
+		lineageTag: b63768c4-1c78-41e7-a98d-3516cab95bd3
+
+	measure 'Total Trips YoY Label' =
+			VAR _val =
+			    DIVIDE (
+			        [Total Trips]
+			            - CALCULATE ( [Total Trips], DATEADD ( dim_time[Date], -1, YEAR ) ),
+			        CALCULATE ( [Total Trips], DATEADD ( dim_time[Date], -1, YEAR ) )
+			    )
+			RETURN
+			    IF (
+			        _val > 0,
+			        "▲ " & FORMAT ( ABS ( _val ), "0.0%" ),
+			        IF ( _val < 0, "▼ " & FORMAT ( ABS ( _val ), "0.0%" ), "—" )
+			    )
+		displayFolder: Labels
+		lineageTag: cbe26343-e49a-488c-ab4f-55aec18d3c58
+
+	measure 'Total Revenue YoY Label' =
+			VAR _val =
+			    DIVIDE (
+			        [Total Revenue]
+			            - CALCULATE ( [Total Revenue], DATEADD ( dim_time[Date], -1, YEAR ) ),
+			        CALCULATE ( [Total Revenue], DATEADD ( dim_time[Date], -1, YEAR ) )
+			    )
+			RETURN
+			    IF (
+			        _val > 0,
+			        "▲ " & FORMAT ( ABS ( _val ), "0.0%" ),
+			        IF ( _val < 0, "▼ " & FORMAT ( ABS ( _val ), "0.0%" ), "—" )
+			    )
+		displayFolder: Labels
+		lineageTag: 595334d3-f04a-4a58-875a-c469d29d13a0
+
+	measure 'Avg Fare YoY Label' =
+			VAR _val =
+			    DIVIDE (
+			        [Avg Fare] - CALCULATE ( [Avg Fare], DATEADD ( dim_time[Date], -1, YEAR ) ),
+			        CALCULATE ( [Avg Fare], DATEADD ( dim_time[Date], -1, YEAR ) )
+			    )
+			RETURN
+			    IF (
+			        _val > 0,
+			        "▲ " & FORMAT ( ABS ( _val ), "0.0%" ),
+			        IF ( _val < 0, "▼ " & FORMAT ( ABS ( _val ), "0.0%" ), "—" )
+			    )
+		displayFolder: Labels
+		lineageTag: 7f2382b4-90d4-4ca7-ba16-89546dd9cf38
+
+	measure 'Tip Rate YoY Label' =
+			VAR _val =
+			    DIVIDE (
+			        [Tip Rate %] - CALCULATE ( [Tip Rate %], DATEADD ( dim_time[Date], -1, YEAR ) ),
+			        CALCULATE ( [Tip Rate %], DATEADD ( dim_time[Date], -1, YEAR ) )
+			    )
+			RETURN
+			    IF (
+			        _val > 0,
+			        "▲ " & FORMAT ( ABS ( _val ), "0.0%" ),
+			        IF ( _val < 0, "▼ " & FORMAT ( ABS ( _val ), "0.0%" ), "—" )
+			    )
+		displayFolder: Labels
+		lineageTag: 52f393d6-3b81-4f75-ae11-15abefb10220
+
+	measure 'Dynamic MoM %' =
+			
+			VAR _order = SELECTEDVALUE('Metric Selector'[Metric Selector Order])
+			VAR _cur =
+			    SWITCH(
+			        _order,
+			        0, [Total Revenue],
+			        1, [Total Trips],
+			        2, [Avg Fare],
+			        3, [Avg Trip Duration],
+			        4, [Tip Rate %],
+			        5, [Revenue per Mile],
+			        [Total Revenue]
+			    )
+			VAR _prv =
+			    CALCULATE(
+			        SWITCH(
+			            _order,
+			            0, [Total Revenue],
+			            1, [Total Trips],
+			            2, [Avg Fare],
+			            3, [Avg Trip Duration],
+			            4, [Tip Rate %],
+			            5, [Revenue per Mile],
+			            [Total Revenue]
+			        ),
+			        DATEADD(dim_time[Date], -1, MONTH)
+			    )
+			RETURN DIVIDE(_cur - _prv, _prv)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dynamic
+		lineageTag: f8b6c78b-f86a-4995-b704-5d56763c7960
+
+	measure 'Tip Rate % Prev Year' = CALCULATE([fn_Tip Rate %], SAMEPERIODLASTYEAR(dim_time[Date]))
+		displayFolder: Trip Economics
+		lineageTag: 33844a00-63ec-4fbf-b261-1ec930245019
+
+	measure 'Revenue per Mile Prev Year' = CALCULATE([fn_Revenue per Mile], SAMEPERIODLASTYEAR(dim_time[Date]))
+		displayFolder: Trip Economics
+		lineageTag: 1e46045a-6de1-431b-987e-144355e3b2d5
+
+	measure 'Avg Speed mph Prev Year' = CALCULATE([fn_Avg Speed mph], SAMEPERIODLASTYEAR(dim_time[Date]))
+		displayFolder: Trip Economics
+		lineageTag: 7d61ef41-d576-4e02-b1f5-9400642e7e49
+
+	measure 'Revenue per Minute Prev Year' = CALCULATE([fn_Revenue per Minute], SAMEPERIODLASTYEAR(dim_time[Date]))
+		displayFolder: Trip Economics
+		lineageTag: c07b3a22-a27c-47d2-a8e4-3411efc9ec37
+
+	measure 'Avg Revenue Rainy vs Dry' =
+			
+			CALCULATE(
+			    [Avg Revenue],
+			    USERELATIONSHIP(dim_weather[DATE], fct_trips[date_key])
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Weather
+		lineageTag: 1c5e4ead-04b4-42a9-8c09-37083adae504
+
+	measure 'Avg Revenue' = AVERAGE(fct_trips[total_amount])
+		displayFolder: Base Measures
+		lineageTag: d77df28e-e61f-4ced-8a32-69086ce01c62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CF_RevPerTrip_Alert = ```
+			
+			VAR CurrentRevPerTrip = DIVIDE([Total Revenue], [Total Trips], 0)
+			VAR OverallAvgRevPerTrip = CALCULATE(DIVIDE([Total Revenue], [Total Trips], 0), ALLSELECTED('dim_zone'))
+			RETURN
+			IF(
+			    CurrentRevPerTrip < OverallAvgRevPerTrip, 
+			    "#F4A261", 
+			    "#48CAE4"  
+			)
+			```
+		displayFolder: Conditional Formatting
+		lineageTag: d1ca8203-05c6-4ce9-9622-43c049b6943e
+
+	measure CF_TipRate_Borough = ```
+			
+			VAR CurrentTip = [Tip Rate %]
+			VAR OverallAvgTip = CALCULATE([Tip Rate %], ALLSELECTED('dim_zone'[Borough])) 
+			RETURN
+			IF(CurrentTip >= OverallAvgTip, "#48CAE4", "#F4A261")
+			```
+		displayFolder: Conditional Formatting
+		lineageTag: cd555010-03e2-4e92-ab13-4eae601bc199
+
+	measure CF_Scatter_Anomaly =
+			
+			VAR Fare = [Avg Fare]
+			VAR Dist = [Avg Distance per Trip]
+			-- Rule: fare over $40 with less than 5 miles traveled
+			VAR IsOverpriced = Fare > 40 && Dist < 5
+			RETURN
+			IF(IsOverpriced, "#F4A261", "#48CAE4") -- Highlights anomaly in Orange
+		displayFolder: Conditional Formatting
+		lineageTag: 423afba2-2751-4977-ba8f-eb4855177bb1
+
+	measure CF_RevPerTrip_Alert_DropOff = ```
+			
+			VAR CurrentRevPerTrip = 
+			    DIVIDE([Revenue by Dropoff Zone], [Trips by Dropoff Zone], 0)
+			VAR OverallAvgRevPerTrip = 
+			    CALCULATE(
+			        DIVIDE([Revenue by Dropoff Zone], [Trips by Dropoff Zone], 0), 
+			        ALL('dim_zone')
+			    )
+			RETURN
+			IF(
+			    CurrentRevPerTrip < OverallAvgRevPerTrip, 
+			    "#F4A261",
+			    "#48CAE4"
+			)
+			```
+		displayFolder: Conditional Formatting
+		lineageTag: bac4a8c2-1cb5-42d3-8510-9116f4e3b4e2
+
+	column placeholder
+		isHidden
+		lineageTag: a229da9b-8ad5-4f46-aaf3-ed2962452121
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE("placeholder", STRING, {{""}})
+
+	annotation PBI_Id = d0c5363f7fcd4e9fae6dce20a5fd53aa
+

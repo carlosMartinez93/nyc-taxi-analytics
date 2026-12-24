@@ -1,0 +1,127 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "NYC_Taxi_Dark___Universal_v349315226341110807.json",
+      "reportVersionAtImport": {
+        "visual": "2.10.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU05",
+          "path": "BaseThemes/CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "bg_executive_overview_v34136489497744944.png",
+          "path": "bg_executive_overview_v34136489497744944.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_geography_v345729836361752996.png",
+          "path": "bg_geography_v345729836361752996.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_time_trends_v39783716745311093.png",
+          "path": "bg_time_trends_v39783716745311093.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_trip_economics_v36160409799518641.png",
+          "path": "bg_trip_economics_v36160409799518641.png",
+          "type": "Image"
+        },
+        {
+          "name": "home-background-v210016865148787579.png",
+          "path": "home-background-v210016865148787579.png",
+          "type": "Image"
+        },
+        {
+          "name": "NYC_Taxi_Dark___Universal_v349315226341110807.json",
+          "path": "NYC_Taxi_Dark___Universal_v349315226341110807.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "nyc_taxi_logo25367176473583186.png",
+          "path": "nyc_taxi_logo25367176473583186.png",
+          "type": "Image"
+        },
+        {
+          "name": "NYC_Taxi_Zones_2026060303018623418417965.json",
+          "path": "NYC_Taxi_Zones_2026060303018623418417965.json",
+          "type": "ShapeMap"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  }
+}

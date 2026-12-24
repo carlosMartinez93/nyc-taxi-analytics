@@ -1,0 +1,156 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 492.42352941176478
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 522.779089663031,
+            "y": 741.92775352162312
+          },
+          "nodeIndex": "fct_trips",
+          "nodeLineageTag": "d3aec068-e67e-478c-b4a8-3d97cae2dc76",
+          "size": {
+            "height": 224,
+            "width": 319.99999999999989
+          },
+          "zIndex": 9,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 326,
+            "y": 589.65625
+          },
+          "nodeIndex": "dim_time",
+          "nodeLineageTag": "b368c17d-88e6-4ac8-b2cb-c30613dac730",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 8,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 739,
+            "y": 590.65625
+          },
+          "nodeIndex": "dim_vendor",
+          "nodeLineageTag": "bff0f436-3415-44ca-a8f7-fb1e6e977669",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 7,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 892,
+            "y": 881.65625
+          },
+          "nodeIndex": "dim_payment",
+          "nodeLineageTag": "06a63259-4b57-4a5f-84b1-af61b39e94ea",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 49.952941176470574,
+            "y": 983.47977941176464
+          },
+          "nodeIndex": "dim_zone",
+          "nodeLineageTag": "ea2ca352-df41-4d30-98c8-d839d1152c89",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1035.2470588235294,
+            "y": 527.36801470588227
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "8cf9ffed-8254-4b8d-bd69-65258bf96840",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1160.5683909289553,
+            "y": 962.32561983303015
+          },
+          "nodeIndex": "Time Calculations",
+          "nodeLineageTag": "5d55fb47-4f39-44a1-bc40-11d7b7793a1f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1157.8450781138845,
+            "y": 759.2971102071125
+          },
+          "nodeIndex": "Metric Selector",
+          "nodeLineageTag": "8ccf215e-6767-40d2-901f-9506818e6748",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 56.90727419103581,
+            "y": 653.2344404317497
+          },
+          "nodeIndex": "dim_weather",
+          "nodeLineageTag": "b9ee6031-a694-4e8c-9916-ff1cb92e5301",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 901.40978399623771,
+            "y": 1041.7578452158746
+          },
+          "nodeIndex": "dim_ratecode",
+          "nodeLineageTag": "e90d4fe5-eb2c-4743-aa75-640ea4bb2a1f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 88.541666666666657,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

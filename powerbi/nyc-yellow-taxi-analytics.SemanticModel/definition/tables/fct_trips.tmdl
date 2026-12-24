@@ -1,0 +1,220 @@
+table fct_trips
+	lineageTag: d3aec068-e67e-478c-b4a8-3d97cae2dc76
+
+	column year
+		dataType: string
+		lineageTag: f83b26c2-e522-430a-a948-5ee7729ad9d6
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column tpep_pickup_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c53074a8-fabe-4ba6-add4-7677e7deef60
+		summarizeBy: none
+		sourceColumn: tpep_pickup_datetime
+
+		variation Variation
+			isDefault
+			relationship: 232455c6-542c-4f61-a56e-1c6db580e49b
+			defaultHierarchy: LocalDateTable_985d2317-42c6-4290-868c-5b8cfea0da93.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column tpep_dropoff_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1db7ac4b-cd06-4bce-8c5f-2103a9626e23
+		summarizeBy: none
+		sourceColumn: tpep_dropoff_datetime
+
+		variation Variation
+			isDefault
+			relationship: 491d6450-9550-43cc-a67a-2ddb3ba2c37b
+			defaultHierarchy: LocalDateTable_b8da583c-3402-40e1-a33e-1a4b85964b7d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c5cb517-11b9-49f4-b053-8f78b6134a4a
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 90fe9339-c6ee-416d-9ccb-f0c083a3e0bb
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 56c9144b-3136-4a92-862b-967e29eddd90
+		summarizeBy: sum
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday
+		dataType: string
+		lineageTag: 12c4e694-b458-4317-bb11-266992dea1f7
+		summarizeBy: none
+		sourceColumn: weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4c1d53cd-a2b3-4936-8a70-0f01e86de8c2
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_duration_minutes
+		dataType: int64
+		lineageTag: eabd3ecd-740c-4ca9-a4a8-075d12371a52
+		summarizeBy: sum
+		sourceColumn: trip_duration_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VendorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 18f16fb5-f2af-4d8d-bd64-5b2f2b89f2cc
+		summarizeBy: none
+		sourceColumn: VendorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PULocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5143af41-a81d-4c46-bff4-5aa65386c50d
+		summarizeBy: none
+		sourceColumn: PULocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOLocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 02134179-e0fa-4e5c-8f49-ed2cf85488f6
+		summarizeBy: count
+		sourceColumn: DOLocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RatecodeID
+		dataType: double
+		formatString: 0
+		lineageTag: 81a53458-08f9-44fe-bfe3-f0100bdccce6
+		summarizeBy: none
+		sourceColumn: RatecodeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column passenger_count
+		dataType: double
+		formatString: 0
+		lineageTag: 8bf4932f-2bf9-4ba2-bad7-7732a534a828
+		summarizeBy: sum
+		sourceColumn: passenger_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fd88239-fb09-453a-bb12-6ca1968a15dd
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_distance
+		dataType: double
+		lineageTag: b15be0d0-4638-4375-bf93-18ed99dded69
+		summarizeBy: sum
+		sourceColumn: trip_distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fare_amount
+		dataType: double
+		lineageTag: 8e28935d-f94a-444f-b895-36a67c8edd38
+		summarizeBy: sum
+		sourceColumn: fare_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tip_amount
+		dataType: double
+		lineageTag: 760ded7a-b7f0-4d1d-af19-b8c0e21aefc8
+		summarizeBy: sum
+		sourceColumn: tip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tolls_amount
+		dataType: double
+		lineageTag: 393aab4d-afcc-450f-9e25-922950204f23
+		summarizeBy: sum
+		sourceColumn: tolls_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_amount
+		dataType: double
+		lineageTag: 6f25b766-4e56-4938-8c9c-c35ed1730d18
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_key
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a5bf3548-032d-4c71-9da0-669c25f1e266
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fct_trips = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\dev\nyc-taxi-analytics\data\fct_trips.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,7 @@
+role 'Staten Island'
+	modelPermission: read
+
+	tablePermission dim_zone = [Borough] = "Staten Island"
+
+	annotation PBI_Id = b528aeef3a304c2da29187ee267d33e7
+

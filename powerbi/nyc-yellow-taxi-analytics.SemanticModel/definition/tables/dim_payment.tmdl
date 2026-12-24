@@ -1,0 +1,50 @@
+table dim_payment
+	lineageTag: 06a63259-4b57-4a5f-84b1-af61b39e94ea
+
+	column payment_key
+		formatString: 0
+		lineageTag: d1f5f9c0-3ac9-4222-b2fb-3423e3fbf542
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [payment_key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		lineageTag: a7da99f3-1905-4304-a2b4-6dab0182aa0b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [payment_type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_description
+		lineageTag: 5b055994-9a4e-4b8a-850f-2fc7f2f0131a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [payment_description]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_payment = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "payment_key", INTEGER,
+				    "payment_type", STRING,
+				    "payment_description", STRING,
+				    {   
+				        {0, "Flex Fare", "Booked through an app"},
+				        {1, "Credit Card",  "Paid by credit card"},
+				        {2, "Cash",         "Paid in cash"},
+				        {3, "No Charge",    "Free ride — no charge applied"},
+				        {4, "Dispute",      "Fare under dispute"},
+				        {5, "Unknown",      "Payment type not recorded"},
+				        {6, "Voided Trip",  "Trip was voided"}
+				    }
+				)
+				```
+
+	annotation PBI_Id = 0b85e2a271a64e9696f6c3fbb8ec35eb
+

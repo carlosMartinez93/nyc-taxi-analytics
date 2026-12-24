@@ -1,0 +1,35 @@
+table dim_vendor
+	lineageTag: bff0f436-3415-44ca-a8f7-fb1e6e977669
+
+	column vendor_key
+		formatString: 0
+		lineageTag: e1fbd009-ee62-4e1d-a8e0-97f1a6e9171d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [vendor_key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		lineageTag: f296487e-865b-4b84-84a6-bbb130fbb74e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [vendor_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vendor = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "vendor_key", INTEGER,
+				    "vendor_name", STRING,
+				    {
+				        {1, "Creative Mobile Technologies (CMT)"},
+				        {2, "VeriFone Inc (VTS)"}
+				    }
+				)
+
+	annotation PBI_Id = 3100032363c540e995eb8384da79e5eb
+

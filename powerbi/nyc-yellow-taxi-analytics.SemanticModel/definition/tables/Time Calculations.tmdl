@@ -1,0 +1,33 @@
+table 'Time Calculations'
+	lineageTag: 5d55fb47-4f39-44a1-bc40-11d7b7793a1f
+
+	calculationGroup
+
+		calculationItem YTD = TOTALYTD ( SELECTEDMEASURE (), dim_time[Date] )
+
+		calculationItem QTD = TOTALQTD(SELECTEDMEASURE(), dim_time[Date])
+
+		calculationItem MTD = TOTALMTD(SELECTEDMEASURE(), dim_time[Date])
+
+		calculationItem 'Previous Month' = CALCULATE(SELECTEDMEASURE(), DATEADD(dim_time[Date], -1, MONTH))
+
+		calculationItem 'Previous Year' = CALCULATE ( SELECTEDMEASURE (), DATEADD ( dim_time[Date], -1, YEAR ) )
+
+		calculationItem 'MoM %' = SELECTEDMEASURE()
+
+		calculationItem 'YoY %' = SELECTEDMEASURE()
+
+		calculationItem Actual = SELECTEDMEASURE()
+
+	column 'Time Period'
+		dataType: string
+		lineageTag: c1cc3ca6-be39-4d0a-b8fc-a3d715848369
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: 35fa4882-6a86-49b2-a398-267558f01ba1
+		sourceColumn: Ordinal
+

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "d6903c9f79165a190b09",
+  "position": {
+    "x": 254.61538461538461,
+    "y": 10.769230769230768,
+    "z": 11000,
+    "height": 27.69230769230769,
+    "width": 121.53846153846153,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Trip Economics",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI, Segoe UI Web, system-ui, -apple-system, sans-serif",
+                      "fontSize": "13px",
+                      "color": "#cccccc"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,40 @@
+table dim_ratecode
+	lineageTag: e90d4fe5-eb2c-4743-aa75-640ea4bb2a1f
+
+	column RatecodeID
+		formatString: 0
+		lineageTag: e76a6274-41df-4fb6-9f74-0e029e29fe45
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RatecodeID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column rate_description
+		lineageTag: bbdf6aae-c0ee-49dc-8f44-615180aeb782
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [rate_description]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_ratecode = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "RatecodeID", INTEGER,
+				    "rate_description", STRING,
+				    {
+				        { 1, "Standard" },
+				        { 2, "JFK Flat Rate" },
+				        { 3, "Newark" },
+				        { 4, "Nassau/Westchester" },
+				        { 5, "Negotiated" },
+				        { 6, "Group Ride" },
+				        { 99, "Unknown" }
+				    }
+				)
+
+	annotation PBI_Id = f4c8e724a05844afaf0bae3acf18f3e1
+

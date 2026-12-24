@@ -1,0 +1,7 @@
+role Bronx
+	modelPermission: read
+
+	tablePermission dim_zone = [Borough] = "Bronx"
+
+	annotation PBI_Id = 6a89c7b876c54c16b17306974a4c03e9
+

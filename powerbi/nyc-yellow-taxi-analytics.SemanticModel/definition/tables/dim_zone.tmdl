@@ -1,0 +1,60 @@
+table dim_zone
+	lineageTag: ea2ca352-df41-4d30-98c8-d839d1152c89
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d851a49-19c5-4bbc-9bb6-5eda61774c32
+		summarizeBy: none
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Borough
+		dataType: string
+		lineageTag: 582bfeff-804f-4ad3-a360-76773dd0b9eb
+		dataCategory: County
+		summarizeBy: none
+		sourceColumn: Borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zone
+		dataType: string
+		lineageTag: baf7112b-9ea4-4912-a78b-854c7c097a2c
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_zone
+		dataType: string
+		lineageTag: 6919cb7e-70ca-4ba0-9dd0-bafb87041a0d
+		summarizeBy: none
+		sourceColumn: service_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Localitzation_Full = dim_zone[Zone] & ", " & dim_zone[Borough] & ", New York, USA"
+		lineageTag: de33715a-5732-48a5-b317-3f34d31bc0c2
+		dataCategory: Address
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_zone = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\dev\nyc-taxi-analytics\data\taxi_zone\taxi_zone_lookup.csv"),[Delimiter=",", Columns=4, QuoteStyle=QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"LocationID", Int64.Type}, {"Borough", type text}, {"Zone", type text}, {"service_zone", type text}}, "en-US"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed column type","Unknown","N/A",Replacer.ReplaceText,{"Borough"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

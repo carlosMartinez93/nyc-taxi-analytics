@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "nyc-yellow-taxi-analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "51a33757-cc10-44d1-a6f6-a40a03a9b3ce"
+  }
+}

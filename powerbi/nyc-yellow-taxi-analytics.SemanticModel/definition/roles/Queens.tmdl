@@ -1,0 +1,7 @@
+role Queens
+	modelPermission: read
+
+	tablePermission dim_zone = [Borough] = "Queens"
+
+	annotation PBI_Id = 21cedc4d01fd47418a1ba5a0199aaa18
+
